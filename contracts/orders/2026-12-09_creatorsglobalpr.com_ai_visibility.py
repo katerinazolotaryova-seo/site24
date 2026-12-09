@@ -3,7 +3,7 @@
     python3 contracts/orders/2026-12-09_creatorsglobalpr.com_ai_visibility.py
 
 Основа — англійський текст SEO-договору (2026-11-19_crafttoryshop.com_ua_en.py) з погодженими
-з CraftTory умовами (USD, SHA, підписання сканом/DocuSign, використання матеріалів); предмет,
+з CraftTory умовами (підписання сканом/DocuSign); предмет,
 визначення і Додаток 1 — під AI Visibility. План — 1-й місяць з КП від 07.12.2026.
 Реквізитів Замовника в КП немає — порожні рядки.
 """
@@ -26,7 +26,9 @@ ROOT = HERE.parent
 NUMBER = "091226/1"
 DATE_EN = "9 December 2026"
 SITE = "creatorsglobalpr.com"
-USD = 380  # 1st month; next months — USD 340 under separate Appendices
+# Ціна в КП — 380 $ (1-й місяць), 340 $ (далі). Перераховано в EUR за комерційними курсами продажу
+# ПриватБанку на 09.12.2026: USD 45,45455, EUR 49,50495 → 380 $ = 348,91 € ≈ 349 €; 340 $ ≈ 312 €.
+EUR = 349
 
 CONTRACT = [
     ("p", "Creators (hereinafter the “Customer”), represented by ____________________, acting on the basis of ____________________, on the one part, and Individual Entrepreneur Kateryna Volodymyrivna Zolotarova, a citizen of Ukraine, acting on the basis of state registration certificate No. 492659 dated 28.05.2013 and being a single tax payer under single tax certificate series AV No. 342537 dated 03.07.2013 (hereinafter the “Contractor”), on the other part, together the “Parties” and each individually a “Party”, have entered into this Agreement (hereinafter the “Agreement”) as follows:"),
@@ -49,7 +51,6 @@ CONTRACT = [
     ("p", "3.1.1. To perform the services defined in clause 2.1 of this Agreement properly and on time."),
     ("p", "3.1.2. To begin providing the services within two business days after receiving the first payment."),
     ("p", "3.1.3. The scope of work for each project stage is defined and agreed in writing between the Contractor and the Customer in the Appendices to this Agreement. The Contractor sends the scope of work for the next project stage together with the report on the work and results of the previous period."),
-    ("p", "3.1.4. The Customer may freely use all materials delivered under this Agreement (Measurement results, analyses, technical specifications, content plans, reports)."),
     ("p", "3.2. The Contractor has the right:"),
     ("p", f"3.2.1. To publish information on the progress, methods and results of the Services provided to the Customer on its own resources without disclosing the Customer's website, company name or brand {SITE}."),
     ("h", "4. RIGHTS AND OBLIGATIONS OF THE CUSTOMER"),
@@ -62,7 +63,7 @@ CONTRACT = [
     ("h", "5. PRICE OF SERVICES, DETERMINATION OF COST AND PAYMENT PROCEDURE"),
     ("p", "5.1. The cost of services under the Agreement is as follows:"),
     ("p", "5.1.1. The price of the services is specified in the relevant Appendix depending on the plan and scope of work. The Contractor's services are paid as a 100% prepayment each month during the term of the Agreement."),
-    ("p", "5.1.2. The Customer shall make the payments provided for in clause 5.1.1 within 5 business days after receiving the invoice. Invoices are issued in US dollars and paid in US dollars to the Contractor's USD account. Charges of the Customer's bank are paid by the Customer and charges of the Contractor's bank by the Contractor (SHA)."),
+    ("p", "5.1.2. The Customer shall make the payments provided for in clause 5.1.1 within 5 business days after receiving the invoice."),
     ("p", "5.1.3. If an invoice is not paid within 10 business days after its receipt, the Contractor has the right to terminate this Agreement unilaterally."),
     ("p", "5.1.4. The cost of the services does not include writing texts under the Contractor's technical specifications, implementation of changes on the Website by developers, or fees for placements on third-party platforms and in rankings; the budget for such placements is agreed by the Parties separately."),
     ("h", "6. LIABILITY OF THE PARTIES"),
@@ -108,8 +109,8 @@ PLAN = [
 ]
 
 CONDITIONS = [
-    f"The cost of the Services (work) specified in this Appendix is USD {USD} (three hundred eighty US dollars); the report on them is provided after completion of Appendix 1 and/or at the Customer's request.",
-    "The Contractor's services are paid as a 100% prepayment on the basis of the Contractor's invoice within 5 (five) banking days after the Parties sign this Appendix and the invoice is issued. Payment is made in US dollars, bank charges SHA (clause 5.1.2 of the Agreement).",
+    f"The cost of the Services (work) specified in this Appendix is EUR {EUR} (three hundred forty-nine euros); the report on them is provided after completion of Appendix 1 and/or at the Customer's request.",
+    "The Contractor's services are paid as a 100% prepayment on the basis of the Contractor's invoice within 5 (five) banking days after the Parties sign this Appendix and the invoice is issued.",
     "The term for providing the services (performing the work) specified in this Appendix is up to 4 (four) weeks from the prepayment under clause 5.1 of the Agreement.",
     "Writing texts under the technical specifications and implementation of changes on the Website are performed by the Customer and are not included in the cost of the Services. The budget for placements on third-party platforms and in rankings is agreed by the Parties after the first month.",
     "This Appendix is executed in two counterparts of equal legal force, one for each Party.",
@@ -128,7 +129,7 @@ CUSTOMER = [
 
 
 def executor_lines():
-    # англійська частина реквізитів Золотарьової — з двомовного договору (USD-рахунок, адреса)
+    # англійська частина реквізитів Золотарьової — з двомовного договору (IBAN, SWIFT, адреса)
     return [en for _, en in base.executor_lines()]
 
 
