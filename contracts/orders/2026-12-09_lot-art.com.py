@@ -66,7 +66,7 @@ CONTRACT_BODY = [
     ('p', "4.2.1. To pay for the Contractor's services in accordance with the prices and terms set out in Section 5 of this Agreement."),
     ('h', '5. PRICE OF SERVICES, DETERMINATION OF COST AND PAYMENT PROCEDURE'),
     ('p', '5.1. The cost of services under the Agreement is as follows:'),
-    ('p', "5.1.1. The price of the services is specified in the relevant Appendix depending on the plan and scope of work. The Contractor's services are paid as a 100% prepayment each month during the term of the Agreement."),
+    ('p', "5.1.1. The price of the services is specified in the relevant Appendix depending on the plan and scope of work. The Contractor's services are paid as a 100% prepayment each month during the term of the Agreement; the relevant Appendix may split the monthly prepayment into stage payments, each paid before the start of the corresponding stage."),
     ('p', '5.1.2. The Customer shall make the payments provided for in clause 5.1.1 within 5 business days after receiving the invoice.'),
     ('p', '5.1.3. If an invoice is not paid within 10 business days after its receipt, the Contractor has the right to terminate this Agreement unilaterally.'),
     ('h', '6. LIABILITY OF THE PARTIES'),
@@ -101,22 +101,29 @@ CONTRACT_BODY = [
     ('p', "12.5. The Parties have agreed that, for the purpose of performing the Agreement, they will exchange documents in electronic form to confirm the business transactions described therein, using the ME.DOC or VCHASNO system. The Parties create electronic documents in accordance with the Laws of Ukraine “On Electronic Documents and Electronic Document Management”, “On Electronic Trust Services” and other applicable regulations of Ukraine. Electronic documents sent and signed by the Parties with a QES (an advanced electronic signature created using a qualified electronic signature creation device and based on a qualified public key certificate) have full legal force, create rights and obligations for the Parties, may be submitted to court as admissible evidence and are deemed equivalent to paper documents. A Party's signature on an electronic document confirms that Party's participation in executing the document. Confirmation of transmission of electronic documents (sending, receipt, etc.) is deemed legitimate confirmation of the actual delivery and acceptance of such documents by the Parties' authorized persons and requires no further proof. The date of an electronic document is the date of its creation (stated in the preamble), regardless of the date it is signed by the Parties."),
 ]
 
-PLAN = [
-    "Analysis of the causes of the traffic decline since 2022 using Google Search Console data: indexing, pages and queries that lost traffic, crawl stats report (including 429 responses to Googlebot); for a site of about 150 million pages - search for patterns among URLs that Google crawled or discovered but did not index. Search Console access is required from the first day",
-    "Keyword research for priority page types - artists, watch brands and models, auction houses, auction categories (English) - 40 groups: the query patterns needed for the page templates",
-    "Technical specification for improving the site structure: making the existing artist pages indexable - permanent URLs without parameters, a link from every lot to its artist page, sitemap; permanent URLs for brand and auction house pages with internal links from lots and catalogues; separate category and subcategory pages instead of search pages with parameters",
-    "Analysis of competitors' artist and category pages (Invaluable, MutualArt, LiveAuctioneers, the-saleroom). Specification for these page templates: headings, text, upcoming and past lots, prices, similar artists, markup",
-    "Optimising template meta tags for lot and artist pages",
+# Місяць 1 поділено на 2 рівні за часом етапи (оцінка ~26 год кожен), по €425:
+# етап 1 — критична технічна частина (аудит за ~2 тижні, як у КП), етап 2 — семантика, шаблони, мовні версії
+# і план впровадження (спирається на результати етапу 1)
+STAGE1 = [
+    'Analysis of the causes of the traffic decline since 2022 using Google Search Console data: indexing, pages and queries that lost traffic, crawl stats report (including 429 responses to Googlebot); for a site of about 150 million pages - search for patterns among URLs that Google crawled or discovered but did not index. Search Console access is required from the first day',
     "Technical SEO audit of the site (sitemap, canonicals, duplicate pages, redirects of expired auctions, speed of catalogues and categories, rate limiting for search bots, lot markup). Specification for the developer to implement. The crawl covers pages reachable via internal links, at a speed agreed with the Customer's team. Each task in the specification is marked as critical, important or optional",
-    "Specification for language versions of the site (separate URLs with a language code and hreflang) for priority markets agreed with the Customer; forecast of traffic from these markets",
+    'Technical specification for improving the site structure: making the existing artist pages indexable - permanent URLs without parameters, a link from every lot to its artist page, sitemap; permanent URLs for brand and auction house pages with internal links from lots and catalogues; separate category and subcategory pages instead of search pages with parameters',
     "Coordination with WordLift (generative AI optimisation): agreeing with the Customer's team who changes which pages and elements, so that the work does not overlap",
+]
+
+STAGE2 = [
+    'Keyword research for priority page types - artists, watch brands and models, auction houses, auction categories (English) - 40 groups: the query patterns needed for the page templates',
+    "Analysis of competitors' artist and category pages (Invaluable, MutualArt, LiveAuctioneers, the-saleroom). Specification for these page templates: headings, text, upcoming and past lots, prices, similar artists, markup",
+    'Optimising template meta tags for lot and artist pages',
+    'Specification for language versions of the site (separate URLs with a language code and hreflang) for priority markets agreed with the Customer; forecast of traffic from these markets',
     "Implementation plan by impact: each task is linked to the page type and the share of forecast traffic it affects, so that the Customer's developers start with the changes that give the most",
 ]
 
+HALF = EUR // 2
 CONDITIONS = [
-    f"The cost of the Services (work) specified in this Appendix is EUR {EUR} (eight hundred fifty euros); the report on them is provided after completion of Appendix 1 and/or at the Customer's request.",
-    "The Contractor's services are paid as a 100% prepayment on the basis of the Contractor's invoice within 5 (five) banking days after the Parties sign this Appendix and the invoice is issued.",
-    "The term for providing the services (performing the work) specified in this Appendix is up to 5 (five) weeks from the prepayment under clause 5.1 of the Agreement.",
+    f"The cost of the Services (work) specified in this Appendix is EUR {EUR} (eight hundred fifty euros) and consists of two stages of equal scope: Stage 1 - EUR {HALF} (four hundred twenty-five euros), Stage 2 - EUR {EUR - HALF} (four hundred twenty-five euros). The report is provided after completion of each stage and/or at the Customer's request.",
+    f"The Contractor's services are paid in two payments on the basis of the Contractor's invoices: payment 1 - EUR {HALF}, a prepayment for Stage 1, within 5 (five) banking days after the Parties sign this Appendix and the invoice is issued; payment 2 - EUR {EUR - HALF}, a prepayment for Stage 2, within 5 (five) banking days after the Contractor delivers the results of Stage 1 and issues the invoice.",
+    "The term for providing the services (performing the work) of each stage is up to 3 (three) weeks from the payment for that stage under clause 2 of this Appendix.",
     "This Appendix is executed in two counterparts of equal legal force, one for each Party.",
 ]
 
@@ -161,8 +168,12 @@ def build():
     write(doc, "on the provision of web project informatization services", bold=True,
           align=WD_ALIGN_PARAGRAPH.CENTER, after=Pt(8))
     write(doc, "I. Work plan for the first period", bold=True, size=Pt(11))
-    for k, item in enumerate(PLAN, 1):
-        write(doc, f"{k}. {item}", align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=Pt(11))
+    k = 0
+    for title, stage in (("Stage 1", STAGE1), ("Stage 2", STAGE2)):
+        write(doc, title, bold=True, size=Pt(11))
+        for item in stage:
+            k += 1
+            write(doc, f"{k}. {item}", align=WD_ALIGN_PARAGRAPH.JUSTIFY, size=Pt(11))
     p = write(doc, "II. Terms of service (performance of work)", bold=True, size=Pt(11))
     p.paragraph_format.space_before = Pt(8)
     for k, item in enumerate(CONDITIONS, 1):
