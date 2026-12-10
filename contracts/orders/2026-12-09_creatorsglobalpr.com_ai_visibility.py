@@ -5,7 +5,7 @@
 Основа — англійський текст SEO-договору (2026-11-19_crafttoryshop.com_ua_en.py) з погодженими
 з CraftTory умовами (підписання сканом/DocuSign); предмет,
 визначення і Додаток 1 — під AI Visibility. План — 1-й місяць з КП від 07.12.2026.
-Реквізитів Замовника в КП немає — порожні рядки.
+Замовник — TVVC CONSULTING, LDA (Португалія); банківські реквізити ще не надані — порожні рядки.
 """
 import importlib.util
 from pathlib import Path
@@ -31,7 +31,7 @@ SITE = "creatorsglobalpr.com"
 EUR = 349
 
 CONTRACT = [
-    ("p", "Creators (hereinafter the “Customer”), represented by ____________________, acting on the basis of ____________________, on the one part, and Individual Entrepreneur Kateryna Volodymyrivna Zolotarova, a citizen of Ukraine, acting on the basis of state registration certificate No. 492659 dated 28.05.2013 and being a single tax payer under single tax certificate series AV No. 342537 dated 03.07.2013 (hereinafter the “Contractor”), on the other part, together the “Parties” and each individually a “Party”, have entered into this Agreement (hereinafter the “Agreement”) as follows:"),
+    ("p", "TVVC CONSULTING, LDA, a private limited company (sociedade por quotas) incorporated under the laws of Portugal, NIF 514416246, registered address: Rua Ciríaco Cardoso, nº 45, 3.º drt, 4150-213 Porto, Portugal (hereinafter the “Customer”), represented by ____________________, acting on the basis of ____________________, on the one part, and Individual Entrepreneur Kateryna Volodymyrivna Zolotarova, a citizen of Ukraine, acting on the basis of state registration certificate No. 492659 dated 28.05.2013 and being a single tax payer under single tax certificate series AV No. 342537 dated 03.07.2013 (hereinafter the “Contractor”), on the other part, together the “Parties” and each individually a “Party”, have entered into this Agreement (hereinafter the “Agreement”) as follows:"),
     ("h", "1. DEFINITIONS"),
     ("p", "1.1. Contractor means the business entity that provides the AI Visibility services under this Agreement."),
     ("p", "1.2. Customer means the individual or legal entity that engages the Contractor to perform the AI Visibility services."),
@@ -52,7 +52,7 @@ CONTRACT = [
     ("p", "3.1.2. To begin providing the services within two business days after receiving the first payment."),
     ("p", "3.1.3. The scope of work for each project stage is defined and agreed in writing between the Contractor and the Customer in the Appendices to this Agreement. The Contractor sends the scope of work for the next project stage together with the report on the work and results of the previous period."),
     ("p", "3.2. The Contractor has the right:"),
-    ("p", f"3.2.1. To publish information on the progress, methods and results of the Services provided to the Customer on its own resources without disclosing the Customer's website, company name or brand {SITE}."),
+    ("p", "3.2.1. To publish information on the progress, methods and results of the Services provided to the Customer, including as a case study, only with the Customer's prior written consent."),
     ("h", "4. RIGHTS AND OBLIGATIONS OF THE CUSTOMER"),
     ("p", "4.1. The Customer has the right to monitor the progress of the work:"),
     ("p", "4.1.1. Based on mandatory monthly reports."),
@@ -117,10 +117,9 @@ CONDITIONS = [
 ]
 
 CUSTOMER = [
-    "Creators",
-    "Legal entity: ____________________",
-    "Registration No. / Tax ID: ____________________",
-    "Address: ____________________, Portugal",
+    "TVVC CONSULTING, LDA",
+    "NIF: 514416246",
+    "Address: Rua Ciríaco Cardoso, nº 45, 3.º drt, 4150-213 Porto, Portugal",
     "Bank: ____________________",
     "Account (IBAN): ____________________",
     "SWIFT: ____________________",
