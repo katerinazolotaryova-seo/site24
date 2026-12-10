@@ -141,6 +141,7 @@ CUSTOMER = [
 
 def build():
     ai.CUSTOMER[:] = CUSTOMER  # таблиця реквізитів з AI-договору бере Замовника звідси
+    ai.CUSTOMER_SIG = ""  # підписант LOT-ART ще невідомий
     doc = docx.Document()
     sec = doc.sections[0]
     sec.page_height, sec.page_width = Cm(29.7), Cm(21)

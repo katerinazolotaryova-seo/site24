@@ -5,7 +5,7 @@
 Основа — англійський текст SEO-договору (2026-11-19_crafttoryshop.com_ua_en.py) з погодженими
 з CraftTory умовами (підписання сканом/DocuSign); предмет,
 визначення і Додаток 1 — під AI Visibility. План — 1-й місяць з КП від 07.12.2026.
-Замовник — TVVC CONSULTING, LDA (Португалія); банківські реквізити ще не надані — порожні рядки.
+Замовник — TVVC CONSULTING, LDA (Португалія); підписант — Vira Chernysh; банківські реквізити Замовника в договорі не потрібні.
 """
 import importlib.util
 from pathlib import Path
@@ -31,7 +31,7 @@ SITE = "creatorsglobalpr.com"
 EUR = 349
 
 CONTRACT = [
-    ("p", "TVVC CONSULTING, LDA, a private limited company (sociedade por quotas) incorporated under the laws of Portugal, NIF 514416246, registered address: Rua Ciríaco Cardoso, nº 45, 3.º drt, 4150-213 Porto, Portugal (hereinafter the “Customer”), represented by ____________________, acting on the basis of ____________________, on the one part, and Individual Entrepreneur Kateryna Volodymyrivna Zolotarova, a citizen of Ukraine, acting on the basis of state registration certificate No. 492659 dated 28.05.2013 and being a single tax payer under single tax certificate series AV No. 342537 dated 03.07.2013 (hereinafter the “Contractor”), on the other part, together the “Parties” and each individually a “Party”, have entered into this Agreement (hereinafter the “Agreement”) as follows:"),
+    ("p", "TVVC CONSULTING, LDA, a private limited company (sociedade por quotas) incorporated under the laws of Portugal, NIF 514416246, registered address: Rua Ciríaco Cardoso, nº 45, 3.º drt, 4150-213 Porto, Portugal (hereinafter the “Customer”), represented by Vira Chernysh, on the one part, and Individual Entrepreneur Kateryna Volodymyrivna Zolotarova, a citizen of Ukraine, acting on the basis of state registration certificate No. 492659 dated 28.05.2013 and being a single tax payer under single tax certificate series AV No. 342537 dated 03.07.2013 (hereinafter the “Contractor”), on the other part, together the “Parties” and each individually a “Party”, have entered into this Agreement (hereinafter the “Agreement”) as follows:"),
     ("h", "1. DEFINITIONS"),
     ("p", "1.1. Contractor means the business entity that provides the AI Visibility services under this Agreement."),
     ("p", "1.2. Customer means the individual or legal entity that engages the Contractor to perform the AI Visibility services."),
@@ -116,13 +116,11 @@ CONDITIONS = [
     "This Appendix is executed in two counterparts of equal legal force, one for each Party.",
 ]
 
+CUSTOMER_SIG = "Vira Chernysh"
 CUSTOMER = [
     "TVVC CONSULTING, LDA",
     "NIF: 514416246",
     "Address: Rua Ciríaco Cardoso, nº 45, 3.º drt, 4150-213 Porto, Portugal",
-    "Bank: ____________________",
-    "Account (IBAN): ____________________",
-    "SWIFT: ____________________",
     f"Website: https://{SITE}/",
 ]
 
@@ -139,7 +137,7 @@ def requisites(doc):
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     no_borders(t)
     parties = (("CONTRACTOR", executor_lines(), "K. Zolotarova"),
-               ("CUSTOMER", CUSTOMER, ""))
+               ("CUSTOMER", CUSTOMER, CUSTOMER_SIG))
     for col, (title, lines, sig) in enumerate(parties):
         cells = [row.cells[col] for row in t.rows]
         for c in cells:
