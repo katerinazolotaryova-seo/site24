@@ -3,7 +3,7 @@
     python3 contracts/orders/2026-12-14_contentbaza.py
 
 Основа — англомовний SEO-договір lot-art.com (стандартний текст, без пунктів, погоджених з CraftTory).
-План — 1-й місяць з КП contentbaza-2026-12-03 (SEO-супровід розробки сайту), ціна з КП — 890 $.
+План — 1-й місяць з КП contentbaza-2026-12-03 (SEO-супровід розробки сайту), ціна з КП — 890 $, перерахована в EUR (817 €).
 Назви юрособи, домену й реквізитів Замовника в КП немає — порожні рядки.
 """
 import importlib.util
@@ -23,7 +23,9 @@ ROOT = HERE.parent
 NUMBER = "141226/1"
 DATE_EN = "14 December 2026"
 SITE = "contentbaza"  # домен ще невідомий: лише для імені файлу
-USD = 890  # 1st month; next months — USD 590 (SEO) + links, under separate Appendices
+# Ціна в КП — 890 $ (1-й місяць). Перераховано в EUR за комерційними курсами продажу ПриватБанку
+# на 14.12.2026: USD 45,45455, EUR 49,50495 → 890 $ = 817,18 € ≈ 817 €; далі 590 $ ≈ 542 €, посилання 800 $ ≈ 735 €.
+EUR = 817
 
 PREAMBLE = ("____________________ (hereinafter the “Customer”), represented by ____________________, acting on the basis of "
             "____________________, on the one part, and Individual Entrepreneur Kateryna Volodymyrivna Zolotarova, "
@@ -110,7 +112,7 @@ PLAN = [
 ]
 
 CONDITIONS = [
-    f"The cost of the Services (work) specified in this Appendix is USD {USD} (eight hundred ninety US dollars); the report on them is provided after completion of Appendix 1 and/or at the Customer's request.",
+    f"The cost of the Services (work) specified in this Appendix is EUR {EUR} (eight hundred seventeen euros); the report on them is provided after completion of Appendix 1 and/or at the Customer's request.",
     "The Contractor's services are paid as a 100% prepayment on the basis of the Contractor's invoice within 5 (five) banking days after the Parties sign this Appendix and the invoice is issued.",
     "The term for providing the services (performing the work) specified in this Appendix is up to 5 (five) weeks from the prepayment under clause 5.1 of the Agreement.",
     "This Appendix is executed in two counterparts of equal legal force, one for each Party.",
