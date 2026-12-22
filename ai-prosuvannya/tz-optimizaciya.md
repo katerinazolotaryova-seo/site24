@@ -27,7 +27,7 @@
 
 **Текст под H1**
 
-- Сейчас: `Допомагаємо брендам потрапити у відповіді ChatGPT, Gemini, AI overview та інших AI систем`
+- Сейчас: `Допомагаємо брендам потрапляти у відповіді ChatGPT, Gemini, AI overview та інших AI систем`
 - Новый: `Допомагаємо брендам потрапляти у відповіді ChatGPT, Gemini, Google AI Overviews та інших AI-систем`
 
 Продублировать Title и Description в og:title и og:description.
